@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Beebee ❤️</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+width:100vw;
+height:100vh;
+overflow:hidden;
+font-family:'Segoe UI',sans-serif;
+background:linear-gradient(
+180deg,
+#081229 0%,
+#10234f 50%,
+#0a1735 100%
+);
+}
+
+#scene{
+position:relative;
+width:100%;
+height:100vh;
+overflow:hidden;
+}
+
+.star{
+position:absolute;
+width:3px;
+height:3px;
+background:white;
+border-radius:50%;
+animation:twinkle 3s infinite;
+}
+
+@keyframes twinkle{
+0%{opacity:.2;}
+50%{opacity:1;}
+100%{opacity:.2;}
+}
+
+#message{
+position:absolute;
+top:40px;
+left:50%;
+transform:translateX(-50%);
+text-align:center;
+color:white;
+opacity:0;
+transition:2s;
+z-index:100;
+}
+
+#message.show{
+opacity:1;
+}
+
+#message h1{
+font-size:55px;
+margin-bottom:15px;
+}
+
+#message p{
+font-size:24px;
+line-height:1.8;
+}
+
+#heart{
+position:absolute;
+left:50%;
+top:38%;
+transform:translate(-50%,-50%) scale(0);
+font-size:120px;
+z-index:20;
+transition:1s;
+}
+
+#heart.show{
+transform:translate(-50%,-50%) scale(1);
+}
+
+#startBtn{
+position:absolute;
+bottom:40px;
+left:50%;
+transform:translateX(-50%);
+padding:15px 35px;
+font-size:22px;
+border:none;
+border-radius:15px;
+cursor:pointer;
+background:#ff4d88;
+color:white;
+z-index:200;
+}
+
+.character{
+position:absolute;
+bottom:80px;
+transition:all 4s ease;
+}
+
+#boy{
+left:15%;
+}
+
+#girl{
+left:60%;
+}
+
+.floatHeart{
+position:absolute;
+font-size:28px;
+animation:rise 5s linear forwards;
+}
+
+@keyframes rise{
+0%{
+transform:translateY(0);
+opacity:1;
+}
+100%{
+transform:translateY(-350px);
+opacity:0;
+}
+}
+
+.loveText{
+position:absolute;
+bottom:150px;
+width:100%;
+text-align:center;
+font-size:48px;
+font-weight:bold;
+color:white;
+opacity:0;
+transition:2s;
+}
+
+.loveText.show{
+opacity:1;
+}
+
+/* ---------- BOY SVG ---------- */
+
+.boy-head{
+fill:#ffd6c9;
+}
+
+.boy-hair{
+fill:#3b2a1f;
+}
+
+.boy-shirt{
+fill:#4f8cff;
+}
+
+.boy-line{
+stroke:white;
+stroke-width:6;
+stroke-linecap:round;
+}
+
+/* ---------- GIRL SVG ---------- */
+
+.girl-head{
+fill:#ffd6c9;
+}
+
+.girl-hair{
+fill:#6a2c91;
+}
+
+.girl-dress{
+fill:#ff6fb5;
+}
+
+.girl-line{
+stroke:white;
+stroke-width:6;
+stroke-linecap:round;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div id="scene">
+
+<div id="message">
+
+<h1>
+🎂 Happy Birthday My Beebee ❤️
+</h1>
+
+<p>
+You make my world brighter every day.
+<br>
+I Love You Forever ❤️
+</p>
+
+</div>
+
+<div id="heart">
+❤️
+</div>
+
+<div class="loveText" id="loveText">
+❤️ LOVE YOU FOREVER ❤️
+</div>
+
+<button id="startBtn" onclick="startAnimation()">
+Start The Surprise ❤️
+</button>
+
+<!-- GIRL -->
+
+<svg
+id="girl"
+class="character"
+width="220"
+height="320"
+viewBox="0 0 220 320">
+
+<circle
+cx="110"
+cy="70"
+r="42"
+class="girl-head"/>
+
+<path
+d="M55 40 Q110 -20 165 40"
+class="girl-hair"/>
+
+<circle cx="95" cy="68" r="4"/>
+<circle cx="125" cy="68" r="4"/>
+
+<path
+d="M95 90 Q110 100 125 90"
+stroke="black"
+fill="none"
+stroke-width="2"/>
+
+<polygon
+points="110,115 55,250 165,250"
+class="girl-dress"/>
+
+<line
+x1="75"
+y1="145"
+x2="35"
+y2="180"
+class="girl-line"/>
+
+<line
+x1="145"
+y1="145"
+x2="185"
+y2="180"
+class="girl-line"/>
+
+<line
+x1="90"
+y1="250"
+x2="85"
+y2="300"
+class="girl-line"/>
+
+<line
+x1="130"
+y1="250"
+x2="135"
+y2="300"
+class="girl-line"/>
+
+</svg>
+
+<!-- BOY -->
+
+<svg
+id="boy"
+class="character"
+width="220"
+height="320"
+viewBox="0 0 220 320">
+
+<circle
+cx="110"
+cy="70"
+r="42"
+class="boy-head"/>
+
+<path
+d="M55 40 Q110 -10 165 40"
+class="boy-hair"/>
+
+<circle cx="95" cy="68" r="4"/>
+<circle cx="125" cy="68" r="4"/>
+
+<path
+d="M95 90 Q110 100 125 90"
+stroke="black"
+fill="none"
+stroke-width="2"/>
+
+<rect
+x="80"
+y="115"
+width="60"
+height="90"
+rx="12"
+class="boy-shirt"/>
+
+<line
+x1="80"
+y1="135"
+x2="40"
+y2="180"
+class="boy-line"/>
+
+<line
+x1="140"
+y1="135"
+x2="180"
+y2="180"
+class="boy-line"/>
+
+<line
+x1="95"
+y1="205"
+x2="85"
+y2="290"
+class="boy-line"/>
+
+<line
+x1="125"
+y1="205"
+x2="135"
+y2="290"
+class="boy-line"/>
+
+</svg>
+
+</div>
+<script>
+
+// Create stars
+
+for(let i=0;i<150;i++){
+
+    const star=document.createElement("div");
+
+    star.className="star";
+
+    star.style.left=Math.random()*100+"vw";
+
+    star.style.top=Math.random()*100+"vh";
+
+    star.style.animationDelay=
+    Math.random()*3+"s";
+
+    document.body.appendChild(star);
+
+}
+
+
+// Start animation
+
+function startAnimation(){
+
+    document.getElementById("startBtn")
+    .style.display="none";
+
+    const boy=
+    document.getElementById("boy");
+
+    // Move boy near girl
+
+    boy.style.left="42%";
+
+    setTimeout(()=>{
+
+        kneelBoy();
+
+        showHeart();
+
+        showMessage();
+
+        floatingHearts();
+
+    },4000);
+
+}
+
+
+// Kneeling pose
+
+function kneelBoy(){
+
+const boy=
+document.getElementById("boy");
+
+boy.innerHTML=`
+
+<circle
+cx="110"
+cy="70"
+r="42"
+class="boy-head"/>
+
+<path
+d="M55 40 Q110 -10 165 40"
+class="boy-hair"/>
+
+<circle cx="95" cy="68" r="4"/>
+<circle cx="125" cy="68" r="4"/>
+
+<path
+d="M95 90 Q110 100 125 90"
+stroke="black"
+fill="none"
+stroke-width="2"/>
+
+<rect
+x="80"
+y="115"
+width="60"
+height="90"
+rx="12"
+class="boy-shirt"/>
+
+<line
+x1="80"
+y1="135"
+x2="40"
+y2="180"
+class="boy-line"/>
+
+<line
+x1="140"
+y1="135"
+x2="180"
+y2="180"
+class="boy-line"/>
+
+<!-- Kneeling legs -->
+
+<line
+x1="95"
+y1="205"
+x2="75"
+y2="285"
+class="boy-line"/>
+
+<line
+x1="125"
+y1="205"
+x2="165"
+y2="235"
+class="boy-line"/>
+
+`;
+
+}
+
+
+// Heart animation
+
+function showHeart(){
+
+document
+.getElementById("heart")
+.classList.add("show");
+
+}
+
+
+// Birthday message
+
+function showMessage(){
+
+document
+.getElementById("message")
+.classList.add("show");
+
+
+setTimeout(()=>{
+
+document
+.getElementById("loveText")
+.classList.add("show");
+
+},2500);
+
+}
+
+
+// Floating hearts
+
+function floatingHearts(){
+
+setInterval(()=>{
+
+const heart=
+document.createElement("div");
+
+heart.className=
+"floatHeart";
+
+const icons=[
+"❤️",
+"💖",
+"💕",
+"💘",
+"🌸",
+"✨"
+];
+
+heart.innerHTML=
+icons[
+Math.floor(
+Math.random()*icons.length
+)
+];
+
+heart.style.left=
+Math.random()*100+"vw";
+
+heart.style.bottom=
+"0px";
+
+document.body.appendChild(
+heart
+);
+
+setTimeout(()=>{
+
+heart.remove();
+
+},5000);
+
+},250);
+
+}
+
+</script>
+
+</body>
+</html>
